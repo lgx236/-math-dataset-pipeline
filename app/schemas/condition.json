@@ -1,0 +1,46 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Condition Schema",
+  "description": "数学条件数据模型定义",
+  "type": "object",
+  "properties": {
+    "condition_id": {
+      "type": "string",
+      "description": "条件唯一标识符"
+    },
+    "problem_id": {
+      "type": "string",
+      "description": "关联的问题 ID"
+    },
+    "content": {
+      "type": "string",
+      "description": "条件内容描述",
+      "minLength": 1
+    },
+    "condition_type": {
+      "type": "string",
+      "description": "条件类型",
+      "default": "basic"
+    },
+    "properties": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": ["condition_id", "problem_id", "content"],
+  "additionalProperties": false
+}

@@ -1,0 +1,16 @@
+{
+  "type": "tip",
+  "title": "二次方程解题技巧",
+  "insight": "使用求根公式时注意判别式",
+  "applications": [
+    "一元二次方程",
+    "抛物线顶点计算"
+  ],
+  "tags": [
+    "技巧",
+    "代数"
+  ],
+  "related_problems": null,
+  "metadata": {},
+  "experience_id": "exp_20260808_4ec487"
+}

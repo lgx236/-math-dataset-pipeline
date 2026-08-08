@@ -1,0 +1,22 @@
+{
+  "problem_id": "prob_20260808_57865f",
+  "method_name": "公式法",
+  "steps": [
+    {
+      "step_number": 1,
+      "content": "确定系数 a=1, b=2, c=-3",
+      "justification": null,
+      "metadata": null
+    },
+    {
+      "step_number": 2,
+      "content": "计算判别式 Δ = b² - 4ac",
+      "justification": null,
+      "metadata": null
+    }
+  ],
+  "is_optimal": true,
+  "complexity": null,
+  "metadata": {},
+  "solution_id": "sol_20260808_8b6d83"
+}

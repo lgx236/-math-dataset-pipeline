@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  math-pipeline:
+    build: .
+    container_name: math-pipeline
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    env_file:
+      - .env
+    healthcheck:
+      test: ["CMD", "python", "-c", "import httpx; httpx.get('http://localhost:8000/health', timeout=2.0)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 5s
+    networks:
+      - math-network
+
+networks:
+  math-network:
+    driver: bridge

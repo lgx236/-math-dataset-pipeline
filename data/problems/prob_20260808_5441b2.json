@@ -1,0 +1,14 @@
+{
+  "content": "完整的测试题目",
+  "difficulty": "MEDIUM",
+  "tags": [
+    "测试",
+    "验证"
+  ],
+  "source": "LLM 生成",
+  "metadata": {
+    "version": "1.0",
+    "reviewed": true
+  },
+  "problem_id": "prob_20260808_5441b2"
+}

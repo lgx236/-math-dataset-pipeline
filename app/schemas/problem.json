@@ -1,0 +1,49 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Math Problem Schema",
+  "description": "数学问题数据模型定义",
+  "type": "object",
+  "properties": {
+    "problem_id": {
+      "type": "string",
+      "description": "问题唯一标识符",
+      "pattern": "^prob_[0-9]{8}_[a-zA-Z0-9]+$"
+    },
+    "content": {
+      "type": "string",
+      "description": "题目内容描述",
+      "minLength": 1
+    },
+    "difficulty": {
+      "type": "string",
+      "description": "难度等级",
+      "enum": ["EASY", "MEDIUM", "HARD"]
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "source": {
+      "type": "string",
+      "description": "数据来源",
+      "enum": ["人工整理", "LLM 生成", "开源数据集", "Agent 运行记录"]
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": ["problem_id", "content", "difficulty", "source"],
+  "additionalProperties": false
+}

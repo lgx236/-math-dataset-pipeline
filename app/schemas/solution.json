@@ -1,0 +1,65 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Solution Schema",
+  "description": "解法数据模型定义",
+  "type": "object",
+  "properties": {
+    "solution_id": {
+      "type": "string",
+      "description": "解法唯一标识符"
+    },
+    "problem_id": {
+      "type": "string",
+      "description": "关联的问题 ID"
+    },
+    "method_name": {
+      "type": "string",
+      "description": "方法名称",
+      "minLength": 1
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "step_number": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "content": {
+            "type": "string",
+            "minLength": 1
+          },
+          "justification": {
+            "type": ["string", "null"]
+          },
+          "metadata": {
+            "type": ["object", "null"]
+          }
+        },
+        "required": ["step_number", "content"]
+      }
+    },
+    "is_optimal": {
+      "type": "boolean",
+      "default": false
+    },
+    "complexity": {
+      "type": ["string", "null"]
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": ["solution_id", "problem_id", "method_name", "steps"],
+  "additionalProperties": false
+}

@@ -1,0 +1,59 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Experience Schema",
+  "description": "经验数据模型定义",
+  "type": "object",
+  "properties": {
+    "experience_id": {
+      "type": "string",
+      "description": "经验唯一标识符"
+    },
+    "type": {
+      "type": "string",
+      "description": "经验类型",
+      "enum": ["tip", "trick", "pitfall", "theorem", "pattern"]
+    },
+    "title": {
+      "type": "string",
+      "description": "经验标题",
+      "minLength": 1
+    },
+    "insight": {
+      "type": "string",
+      "description": "关键洞察内容",
+      "minLength": 1
+    },
+    "applications": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "related_problems": {
+      "type": ["array", "null"],
+      "items": {
+        "type": "string"
+      }
+    },
+    "metadata": {
+      "type": ["object", "null"],
+      "additionalProperties": true
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": ["experience_id", "type", "title", "insight"],
+  "additionalProperties": false
+}
